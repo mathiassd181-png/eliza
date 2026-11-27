@@ -384,7 +384,7 @@
     }
 
     .flip-card {
-      height: 220px;
+      height: 360px;
       background: transparent;
       border: none;
       perspective: 1000px;
@@ -408,13 +408,14 @@
       inset: 0;
       backface-visibility: hidden;
       border-radius: 18px;
-      padding: 1.5rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       box-shadow: var(--shadow-soft);
+      overflow: hidden;
     }
 
     .flip-card-front {
@@ -446,11 +447,35 @@
       background: linear-gradient(145deg, var(--bg-blush), var(--white));
       border: 1px solid rgba(212, 106, 126, 0.35);
       transform: rotateY(180deg);
+      gap: 0.65rem;
     }
 
     .flip-card-back p {
-      font-size: 1.15rem;
+      font-size: 0.96rem;
+      line-height: 1.32;
       color: var(--text-main);
+    }
+
+    .card-photo {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 106, 126, 0.25);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .card-photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      width: 100%;
+      align-items: center;
+    }
+
+    .card-photo-pair .card-photo {
+      max-height: 235px;
+      height: auto;
     }
 
     .surprise-box {
@@ -594,6 +619,7 @@
               <p class="tap-label">Tocar para girar</p>
             </div>
             <div class="flip-card-back">
+              <img data-base="sonrisa" src="imagenes/sonrisa.jpg" alt="Sonrisa de Eliza" class="card-photo" />
               <p>Tiene esa naturalidad que cambia el ambiente al instante y hace que todo parezca más ligero.</p>
             </div>
           </div>
@@ -607,6 +633,7 @@
               <p class="tap-label">Tocar para girar</p>
             </div>
             <div class="flip-card-back">
+              <img data-base="ojos" src="imagenes/ojos.jpg" alt="Esencia de Eliza" class="card-photo" />
               <p>Auténtica, cercana y con una manera única de mirar las cosas que te hace inolvidable.</p>
             </div>
           </div>
@@ -620,6 +647,10 @@
               <p class="tap-label">Tocar para girar</p>
             </div>
             <div class="flip-card-back">
+              <div class="card-photo-pair">
+                <img data-base="miau" src="imagenes/miau.jpg" alt="Chat miau" class="card-photo" />
+                <img data-base="superoyo" src="imagenes/superoyo.jpg" alt="Chat superoyo" class="card-photo" />
+              </div>
               <p>Las conversaciones que empiezan con cualquier tema y terminan volando sin darnos cuenta del reloj.</p>
             </div>
           </div>
@@ -633,7 +664,7 @@
               <p class="tap-label">Tocar para girar</p>
             </div>
             <div class="flip-card-back">
-              <p>Esos gestos sencillos y momentos pequeños que con el tiempo se vuelven los favoritos.</p>
+              <p>Esos gestos sencillos y momentos pequeños que con el tiempo se vuelven mis favoritos.</p>
             </div>
           </div>
         </button>
@@ -646,6 +677,7 @@
               <p class="tap-label">Tocar para girar</p>
             </div>
             <div class="flip-card-back">
+              <img data-base="condon" src="imagenes/condon.jpg" alt="Foto condon" class="card-photo" />
               <p>Una mezcla de dulzura y carácter que deja huella buena en quienes te rodean.</p>
             </div>
           </div>
@@ -688,6 +720,27 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("img.card-photo[data-base]").forEach((img) => {
+        const base = img.getAttribute("data-base");
+        const candidates = [
+          `imagenes/${base}.jpg`,
+          `imagenes/${base}.jpeg`,
+          `imagenes/${base}.png`,
+          `imagenes/${base}.webp`,
+          `${base}.jpg`,
+          `${base}.png`
+        ];
+        let idx = 0;
+        img.addEventListener("error", () => {
+          idx += 1;
+          if (idx < candidates.length) {
+            img.src = candidates[idx];
+          } else {
+            img.style.display = "none";
+          }
+        });
+      });
+
       const heartsContainer = document.getElementById("floating-hearts");
       function spawnFloatingHeart() {
         if (!heartsContainer) return;
